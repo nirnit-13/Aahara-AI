@@ -1,17 +1,19 @@
-﻿# Ingredient-Based Intelligent Recipe Identification System
+﻿# Aahara AI — Ingredient-Based Intelligent Recipe Identification System
 
-A comprehensive full-stack pipeline combining computer vision, OCR, and machine learning to identify raw ingredients from photos and extract ingredient text from product packets and recipe documents. This system integrates image preprocessing, CNN-based classification, robust OCR (Tesseract), an intelligent ML+OCR router, a FastAPI backend, and a ReactJS frontend.
+Aahara AI is a full-stack intelligent cooking assistant that identifies raw ingredients from photos, extracts ingredient text from product packets and recipe documents, and recommends personalized recipes. The system combines computer vision, OCR, and machine learning with a FastAPI backend and a ReactJS frontend.
 
 ## Highlights
 
-- **End-to-end ingredient recognition**: From image upload to recipe suggestions
-- **CNN-based classification**: Transfer learning with MobileNetV2 for 20+ ingredient classes
-- **Advanced OCR**: Automatic preprocessing with Tesseract and intelligent PSM selection
-- **Hybrid routing**: Smart ML vs. OCR decision engine based on image characteristics
-- **RESTful API backend**: FastAPI with authentication and database support
-- **Interactive frontend**: ReactJS + Vite with real-time results
-- **Dataset utilities**: Scripts for downloading, augmenting, and validating ingredients
-- **Visualization dashboard**: Per-input result cards and summary analytics
+- **End-to-end ingredient recognition** — From image upload to recipe suggestions
+- **CNN-based classification** — Transfer learning with MobileNetV2 for 20+ ingredient classes
+- **Advanced OCR** — Automatic preprocessing with Tesseract and intelligent PSM selection
+- **Hybrid routing** — Smart ML vs. OCR decision engine based on image characteristics
+- **RESTful API backend** — FastAPI with authentication and database support
+- **Interactive frontend** — ReactJS + Vite with real-time results and a chat assistant
+- **Dataset utilities** — Scripts for downloading, augmenting, and validating ingredients
+- **Visualization dashboard** — Per-input result cards and summary analytics
+
+---
 
 ## Repository Structure
 
@@ -21,125 +23,98 @@ phase1_installation_testing/     # Environment setup & dependency testing
   └── test_opencv.py             # OpenCV functionality tests
 
 phase2_image_handling/           # Image loading, resizing, and visualization
-  ├── image_handling.py           # Core image I/O utilities
-  ├── input_images/               # Sample test images
-  └── output_images/              # Generated visualization outputs
+  ├── image_handling.py
+  ├── input_images/
+  └── output_images/
 
 phase3_preprocessing/            # Advanced image preprocessing pipeline
-  ├── preprocess.py               # CLAHE, edge detection, thresholding
-  ├── input_images/               # Test images before preprocessing
-  └── preprocess_images/          # Preprocessed image cache
+  ├── preprocess.py              # CLAHE, edge detection, thresholding
+  ├── input_images/
+  └── preprocess_images/
 
 phase4_cnn_model/                # CNN training & model management
-  ├── train_model.py              # MobileNetV2 transfer learning trainer
-  ├── augment_dataset.py           # Data augmentation (rotation, zoom, etc.)
-  ├── prepare_recipe_dataset.py   # Prepare recipe training data
-  ├── fetch_wikipedia_images.py   # Auto-download ingredient images
-  ├── ingredient_model.keras      # Trained ingredient classifier
-  ├── class_names.json            # Ingredient class labels
-  ├── dataset/                    # Training images by class
-  ├── dataset_augmented/          # Augmented training set
-  └── saved_model/                # Savedmodel checkpoint format
+  ├── train_model.py             # MobileNetV2 transfer learning trainer
+  ├── augment_dataset.py
+  ├── prepare_recipe_dataset.py
+  ├── fetch_wikipedia_images.py
+  ├── ingredient_model.keras
+  ├── class_names.json
+  ├── dataset/
+  ├── dataset_augmented/
+  └── saved_model/
 
 phase5_OCR/                      # Standalone OCR processing
-  ├── ocr_with_filters.py         # Multi-preset PSM + preprocessing
-  ├── input/                      # OCR test images
-  └── output/                     # OCR results and logs
+  ├── ocr_with_filters.py
+  ├── input/
+  └── output/
 
 phase6_ML+OCR/                   # Hybrid ML + OCR router
-  ├── main.py                     # Entry point for combined pipeline
-  ├── ml_module.py                # ML inference wrapper
-  ├── ocr_module.py               # OCR inference wrapper
-  ├── ingredient.weights.h5       # Alternative model weights
-  └── input/                      # Hybrid pipeline test images
+  ├── main.py
+  ├── ml_module.py
+  ├── ocr_module.py
+  ├── ingredient.weights.h5
+  └── input/
 
 phase7_backend/                  # FastAPI backend server
-  ├── main.py                     # FastAPI app entry point
-  ├── ml_module.py                # ML service integration
-  ├── ocr_module.py               # OCR service integration
-  ├── recipes_data.py             # Recipe database & utilities
-  ├── requirements.txt            # Backend Python dependencies
-  ├── check_db.py                 # Database integrity checker
-  ├── create_sample_pdf.py        # Sample PDF generator
-  ├── seed_real_data.py           # Database seeding script
-  ├── app/                        # FastAPI route handlers
-  ├── data/                       # Database files & schemas
-  └── uploads/                    # User-uploaded image storage
+  ├── main.py
+  ├── ml_module.py
+  ├── ocr_module.py
+  ├── recipes_data.py
+  ├── requirements.txt
+  ├── app/                       # FastAPI route handlers
+  ├── data/                      # Database files & schemas
+  └── uploads/                   # User-uploaded image storage
 
 frontend/                        # ReactJS + Vite frontend
   ├── src/
-  │   ├── App.jsx                 # Main app component
-  │   ├── main.jsx                # Entry point
-  │   ├── pages/                  # Page components
-  │   ├── components/             # Reusable UI components
-  │   ├── context/                # React context (state management)
-  │   └── utils/                  # Helper functions
+  │   ├── App.jsx
+  │   ├── pages/                 # Dashboard, Upload, Manual Entry, etc.
+  │   ├── components/            # Reusable UI components
+  │   ├── context/
+  │   └── utils/
   ├── public/
-  │   ├── vegetables/             # Ingredient images
-  │   └── project-images/         # UI assets
-  ├── package.json                # NPM dependencies
-  ├── vite.config.js              # Vite build config
-  └── index.html                  # HTML template
+  │   ├── vegetables/
+  │   └── project-images/
+  ├── package.json
+  └── vite.config.js
 
 dataset/                         # Primary ingredient dataset (~20 classes)
-  ├── cabbage/, capsicum/, carrot/, cauliflower/
-  ├── chicken/, cucumber/, egg/, eggplant/, fish/
-  ├── garlic/, ginger/, lemon/, okra/, onion/
-  ├── paneer/, peas/, potato/, rice/, spinach/, tomato/
-  └── ... (additional ingredient folders)
-
 dataset_recipe/                  # Recipe-augmented dataset
-  └── (same structure as dataset/)
-
 test/                            # Extended test dataset (40+ ingredient classes)
-  └── apple/, banana/, beetroot/, bell pepper/, ... (comprehensive test set)
-
 images/                          # Example placeholder & test images
-  ├── tomato.svg
-  ├── packet.svg
-  └── dashboard.svg
 
 Utility Scripts:
-  ├── check_counts.py             # Verify dataset class distribution
-  ├── check_dataset.py            # Dataset integrity validation
-  └── download_images.py          # Batch download ingredients via web
-
-TRAINING_GUIDE.md                # Detailed model training instructions
-requirements.txt                 # Project-level dependencies (if any)
-README.md                        # This file
+  ├── check_counts.py
+  ├── check_dataset.py
+  └── download_images.py
 ```
+
+---
 
 ## Quick Install
 
 ### 1. Prerequisites
 
-Ensure Python 3.8+ is installed. Install system dependencies:
-
 **Windows:**
 ```powershell
-# Tesseract OCR (required for OCR pipeline)
-# Download & install: https://github.com/UB-Mannheim/tesseract/wiki
-# Default path: C:\Program Files\Tesseract-OCR\tesseract.exe
+# Tesseract OCR — download from:
+# https://github.com/UB-Mannheim/tesseract/wiki
+# Default install path: C:\Program Files\Tesseract-OCR\tesseract.exe
 
-# Node.js (required for frontend)
-# Download from: https://nodejs.org/
+# Node.js — download from: https://nodejs.org/
 ```
 
 **macOS:**
 ```bash
-brew install tesseract
-brew install node
+brew install tesseract node
 ```
 
 **Linux:**
 ```bash
-sudo apt-get install tesseract-ocr
-sudo apt-get install nodejs npm
+sudo apt-get install tesseract-ocr nodejs npm
 ```
 
-### 2. Python Virtual Environment Setup
-
-Navigate to the project root and create a virtual environment:
+### 2. Python Virtual Environment
 
 **PowerShell (Windows):**
 ```powershell
@@ -147,7 +122,7 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-**Bash (macOS/Linux):**
+**Bash (macOS / Linux):**
 ```bash
 python3 -m venv venv
 source venv/bin/activate
@@ -155,36 +130,35 @@ source venv/bin/activate
 
 ### 3. Install Backend Dependencies
 
-```powershell
+```bash
 pip install -r phase7_backend/requirements.txt
 ```
 
 ### 4. Install Frontend Dependencies
 
-```powershell
+```bash
 cd frontend
 npm install
 cd ..
 ```
 
-### 5. Configure Tesseract Path (OCR)
+### 5. Configure Tesseract Path
 
-Update the Tesseract path in the OCR modules:
+Update the Tesseract path in `phase5_OCR/ocr_with_filters.py` and `phase6_ML+OCR/ocr_module.py`:
 
-**phase5_OCR/ocr_with_filters.py** and **phase6_ML+OCR/ocr_module.py**:
 ```python
 import pytesseract
 
-# Windows example:
+# Windows
 pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
-# macOS example:
+# macOS
 # pytesseract.pytesseract.tesseract_cmd = '/usr/local/bin/tesseract'
 ```
 
 ### 6. Database & Data Preparation
 
-```powershell
+```bash
 # Seed database with sample recipes (optional)
 python phase7_backend/seed_real_data.py
 
@@ -192,285 +166,250 @@ python phase7_backend/seed_real_data.py
 python phase7_backend/check_db.py
 ```
 
+### 7. Frontend Environment
+
+Copy `frontend/.env.example` to `frontend/.env` and set your API URL:
+
+```
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+---
+
 ## Usage
 
-### Phase 1: Testing & Verification
-
-Verify your installation:
+### Phase 1 — Installation Testing
 
 ```bash
 python phase1_installation_testing/test_opencv.py
 python phase1_installation_testing/test_ocr.py
 ```
 
-### Phase 2: Image Handling
-
-Load, resize, and visualize images:
+### Phase 2 — Image Handling
 
 ```bash
 python phase2_image_handling/image_handling.py
 ```
 
-### Phase 3: Image Preprocessing
-
-Batch preprocess images (resize, CLAHE, edge detection, thresholding):
+### Phase 3 — Preprocessing
 
 ```bash
 python phase3_preprocessing/preprocess.py
 ```
 
-**Output:** Preprocessed images saved to `phase3_preprocessing/preprocess_images/`
+Output is saved to `phase3_preprocessing/preprocess_images/`.
 
-### Phase 4: Model Training
-
-**Train a new ingredient classifier:**
+### Phase 4 — Model Training
 
 ```bash
+# Train a new ingredient classifier
 python phase4_cnn_model/train_model.py
-```
 
-**Augment training dataset:**
-
-```bash
+# Augment the training dataset
 python phase4_cnn_model/augment_dataset.py
-```
 
-**Prepare recipe dataset:**
-
-```bash
-python phase4_cnn_model/prepare_recipe_dataset.py
-```
-
-**Fetch ingredient images from Wikipedia:**
-
-```bash
+# Fetch ingredient images from Wikipedia
 python phase4_cnn_model/fetch_wikipedia_images.py
 ```
 
-See [TRAINING_GUIDE.md](phase4_cnn_model/TRAINING_GUIDE.md) for detailed training instructions.
+See `TRAINING_GUIDE.md` for full training instructions.
 
-### Phase 5: OCR Pipeline
-
-Extract text from ingredient packets or documents:
+### Phase 5 — OCR Pipeline
 
 ```bash
 python phase5_OCR/ocr_with_filters.py
 ```
 
-The script automatically tries multiple Tesseract preprocessing + PSM combinations for best results.
+The script tries multiple Tesseract preprocessing and PSM combinations for best results.
 
-### Phase 6: ML + OCR Hybrid Router
-
-Process images using intelligent ML vs. OCR routing:
+### Phase 6 — ML + OCR Hybrid Router
 
 ```bash
 python phase6_ML+OCR/main.py
 ```
 
-The router analyzes image characteristics (text density, edge patterns) and selects the optimal pipeline.
+The router analyzes image characteristics (text density, edge patterns) and picks the optimal pipeline.
 
-### Phase 7: Backend API
+### Phase 7 — Backend API
 
-Start the FastAPI server:
-
-```powershell
-# Make sure venv is activated
+```bash
 python phase7_backend/main.py
 ```
 
-**Default:** http://localhost:8000
+Runs at **http://localhost:8000** by default.
 
-**API endpoints:**
-- `POST /api/predict` — Classify ingredient from image
-- `GET /api/recipes` — Fetch recipes by ingredient
-- `POST /api/auth/login` — User authentication
-- `GET /docs` — Interactive API documentation (Swagger UI)
+Key endpoints:
 
-### Frontend: React App
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/upload` | Classify ingredient from image |
+| `GET` | `/recommend` | Fetch recipes by ingredient list |
+| `POST` | `/generate-instructions` | AI-generated step-by-step recipe |
+| `POST` | `/gemini-chat` | In-app cooking assistant chat |
+| `POST` | `/auth/login` | User authentication |
+| `GET` | `/docs` | Swagger UI (interactive API docs) |
 
-Start the development frontend:
+### Frontend — React App
 
-```powershell
+```bash
 cd frontend
 npm run dev
 ```
 
-**Default:** http://localhost:5173
+Runs at **http://localhost:5173** by default.
 
-Build for production:
-
-```powershell
+**Production build:**
+```bash
 npm run build
 ```
 
-### Utility Scripts
-
-**Check dataset class distribution:**
-
-```bash
-python check_counts.py
-```
-
-**Validate dataset integrity:**
-
-```bash
-python check_dataset.py
-```
-
-**Download ingredient images:**
-
-```bash
-python download_images.py
-```
+---
 
 ## Model Summary
 
 ### Architecture
 
-- **Base Model:** MobileNetV2 (ImageNet pre-trained weights)
-- **Custom Head:**
-  - Global Average Pooling → BatchNormalization
-  - Dense(128) → Dropout(0.4)
-  - Dense(64) → Dropout(0.3)
-  - Dense(20, softmax) — Output classes: 20 ingredient types
+- **Base model:** MobileNetV2 (ImageNet pre-trained weights)
+- **Custom head:** Global Average Pooling → BatchNormalization → Dense(128) → Dropout(0.4) → Dense(64) → Dropout(0.3) → Dense(N, softmax)
 
 ### Input Specifications
 
-- **Input shape:** 224×224×3 (RGB images)
-- **Preprocessing:** MobileNetV2 `preprocess_input()` (scales to [-1, 1])
-  - ⚠️ **Important:** Never use simple `/255.0` scaling
+- **Input shape:** 224 × 224 × 3 (RGB)
+- **Preprocessing:** MobileNetV2 `preprocess_input()` — scales to [-1, 1]
+- ⚠️ **Never use simple `/255.0` scaling** — it will break predictions
 
 ### Training Configuration
 
-- **Optimizer:** Adam (lr=0.001)
-- **Loss:** Categorical Crossentropy
-- **Data augmentation:** rotating, zooming, shifting, flipping
-- **Batch size:** 32
-- **Epochs:** 50 (with early stopping)
+| Setting | Value |
+|---------|-------|
+| Optimizer | Adam (lr=0.001) |
+| Loss | Categorical Crossentropy |
+| Batch size | 32 |
+| Epochs | 50 (with early stopping) |
+| Augmentation | Rotation, zoom, shift, flip |
 
-## Routing Logic
+---
 
-The hybrid router (Phase 6) intelligently selects between ML and OCR based on input image analysis:
+## Detection & Routing Logic
 
-1. **Image analysis:** Compute text-pixel ratio and edge density
-2. **Decision threshold:** If text ratio > 15%, route to OCR; otherwise use ML
-3. **ML path:** Image classification → ingredient + confidence score
-4. **OCR path:** Multi-preset Tesseract → text extraction → recipe lookup
-5. **Output:** Structured JSON with results, confidence, and recipe recommendations
+The hybrid router (Phase 6) selects between ML and OCR based on image analysis:
+
+1. **Image analysis** — Compute text-pixel ratio and edge density
+2. **Decision threshold** — If text ratio > 15%, route to OCR; otherwise use ML
+3. **ML path** — Image classification → ingredient + confidence score
+4. **OCR path** — Multi-preset Tesseract → text extraction → recipe lookup
+5. **Output** — Structured JSON with results, confidence, and recipe recommendations
+
+### Confidence Thresholds
+
+- ML predictions below **0.50** confidence are discarded
+- If both ML and OCR produce results, they are merged (Vision API detections take priority)
+- Recipes require a **≥ 60% ingredient match score** to be recommended
+
+---
 
 ## System Workflow
 
 ```
-User Input (Image/PDF)
+User Input (Image / Manual / Selection)
     ↓
 [Phase 7 Backend] FastAPI Server
     ↓
 [Phase 6 Router] ML vs. OCR Decision
     ├─→ [Phase 4 ML] Ingredient Classification
-    │        ↓ (confidence + class label)
-    │
     └─→ [Phase 5 OCR] Text Extraction
-             ↓ (parsed ingredient list)
     ↓
-[Database] Recipe Lookup
+[Database] Recipe Lookup & Scoring
     ↓
-[Frontend] Results Display
+[AI Service] Step-by-Step Instruction Generation + Chat
     ↓
-User (Recipes + Suggestions)
+[Frontend] Results Display — Recipes, Instructions, Wishlist, History
+    ↓
+User
 ```
 
-## Troubleshooting & Tips
+---
+
+## Frontend Features
+
+The Aahara AI frontend (React + Vite + Tailwind) includes:
+
+- **Dashboard** — Three entry modes: Upload Image, Select Vegetables, Manual Entry
+- **Upload Image Page** — Drag-and-drop or camera capture with real-time ingredient detection
+- **Select Vegetables Page** — Visual grid selector with instant recipe matching
+- **Manual Entry Page** — Type ingredients directly and get instant recommendations
+- **Recipe Detail Page** — Ingredient overview, AI-generated instructions, preference controls (spice level, cooking time), and an in-app chat assistant
+- **Wishlist** — Save and revisit favourite recipes
+- **History** — Browse past recipe views
+- **Profile** — Manage name, phone, avatar, and password
+- **Settings** — Notification preferences and account management
+
+---
+
+## Ingredient Dataset
+
+Aahara AI recognises 20+ ingredient classes out of the box:
+
+`cabbage`, `capsicum`, `carrot`, `cauliflower`, `chicken`, `cucumber`, `egg`, `eggplant`, `fish`, `garlic`, `ginger`, `lemon`, `okra`, `onion`, `paneer`, `peas`, `potato`, `rice`, `spinach`, `tomato`, and more.
+
+The extended test set covers 40+ classes including fruits, additional vegetables, and non-veg proteins.
+
+---
+
+## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| **TesseractNotFoundError** | Verify tesseract_cmd path; reinstall Tesseract; ensure PATH environment variable is set |
-| **Keras version mismatch** | Re-save models with matching local Keras version: `model.save('model.keras')` |
-| **Wrong pixel scaling** | Always use `preprocess_input()` for MobileNetV2, never simple `/255.0` |
-| **OCR returns empty** | Try higher resolution input (800×800+ px); ensure clean background; check Tesseract installation |
-| **Model prediction too slow** | Use GPU acceleration (CUDA/cuDNN); or reduce input resolution to 224×224 |
-| **Database connection error** | Check `phase7_backend/data/.env`; run `seed_real_data.py` to initialize DB |
-| **Frontend cannot reach backend** | Ensure FastAPI server is running on port 8000; check CORS settings in `main.py` |
-| **Module import errors** | Reactivate venv: `.\venv\Scripts\Activate.ps1` (Windows) or `source venv/bin/activate` (macOS/Linux) |
+| `TesseractNotFoundError` | Verify `tesseract_cmd` path; reinstall Tesseract; check PATH |
+| Keras version mismatch | Re-save models with matching local Keras: `model.save('model.keras')` |
+| Wrong pixel scaling | Always use `preprocess_input()` for MobileNetV2 — never `/255.0` |
+| OCR returns empty | Use higher resolution input (800 × 800+ px); ensure clean background |
+| Slow model predictions | Enable GPU (CUDA/cuDNN) or reduce input resolution to 224 × 224 |
+| Database connection error | Check `.env`; run `seed_real_data.py` to initialise DB |
+| Frontend cannot reach backend | Ensure FastAPI is on port 8000; check CORS settings in `main.py` |
+| Module import errors | Reactivate venv: `.\venv\Scripts\Activate.ps1` or `source venv/bin/activate` |
 
-## Examples
+---
 
-### Classify an ingredient image:
+## Installation Checklist
 
-```bash
-python phase6_ML+OCR/main.py
-# Then upload: images/tomato.svg
-```
+- [ ] Python 3.8+ installed
+- [ ] Tesseract OCR installed and path configured
+- [ ] Node.js and npm installed
+- [ ] Virtual environment created and activated
+- [ ] Backend dependencies installed (`pip install -r phase7_backend/requirements.txt`)
+- [ ] Frontend dependencies installed (`npm install` in `frontend/`)
+- [ ] Database initialised (`python phase7_backend/seed_real_data.py`)
+- [ ] Tesseract path set in OCR modules
+- [ ] Tests passing (`test_opencv.py` and `test_ocr.py`)
+- [ ] `frontend/.env` configured with backend URL
 
-### Extract text from a packet:
-
-```bash
-python phase5_OCR/ocr_with_filters.py
-# Input: Product packet photo
-# Output: Extracted ingredient list
-```
-
-### Start the full backend + frontend stack:
-
-**Terminal 1 (Backend):**
-```powershell
-python phase7_backend/main.py
-```
-
-**Terminal 2 (Frontend):**
-```powershell
-cd frontend
-npm run dev
-```
-
-Then open http://localhost:5173 in your browser.
-
-### Retrain model with custom dataset:
-
-1. Organize images into `phase4_cnn_model/dataset/ClassName/` folders
-2. Run `python phase4_cnn_model/train_model.py`
-3. Model saved to `phase4_cnn_model/ingredient_model.keras`
+---
 
 ## Contributing
 
 Contributions are welcome! Suggested improvements:
 
-- Add more ingredient classes (currently 20; expand to 50+)
-- Improve OCR preprocessing heuristics (add morphological operations, edge enhancement)
-- Integrate multi-language OCR support
-- Add computer vision augmentation (brightness, contrast, saturation adjustment)
-- Build mobile app using React Native
+- Expand ingredient classes (currently 20; target 50+)
+- Improve OCR preprocessing heuristics (morphological operations, edge enhancement)
+- Add multi-language OCR support
+- Build a mobile app using React Native
 - Add real-time ingredient detection via webcam stream
-- Improve recipe recommendation engine with user preferences
+- Improve recipe recommendation engine with user preferences and dietary filters
 - Deploy backend to cloud (AWS Lambda, GCP Cloud Run, or Azure Functions)
 
-Please open issues or PRs with proposed changes. Provide test cases for new features.
-
-## Installation Checklist
-
-- [ ] Python 3.8+ installed
-- [ ] Tesseract OCR installed & path configured
-- [ ] Node.js & npm installed
-- [ ] Virtual environment created & activated
-- [ ] Backend dependencies installed (`pip install -r phase7_backend/requirements.txt`)
-- [ ] Frontend dependencies installed (`npm install` in `frontend/`)
-- [ ] Database initialized (`python phase7_backend/seed_real_data.py`)
-- [ ] Tesseract path set in OCR modules
-- [ ] Tests passing (`test_opencv.py` and `test_ocr.py`)
-
-## License & Author
-
-Author: **VARA PRASAD**  
-Organization: **Springboard Internship 2025** (Feb Batch 13)  
-Branch: **varaprasad-project**  
-
-**Team Contributors:**
-- Image preprocessing & OCR optimization
-- Model training & transfer learning
-- Backend API development
-- Frontend UI/UX design
+Please open issues or pull requests with proposed changes and include test cases for new features.
 
 ---
 
-**Last Updated:** March 2026
+## License & Author
 
-For questions or issues, please contact the development team or open a GitHub issue.
+**Project:** Aahara AI  
+**Author:** NIRNIT ROY
+**Organisation:** Springboard Internship 2025 (Feb Batch 13) 
+
+---
+
+*Last updated: April 2026*
+
+For questions or issues, please open a GitHub issue or contact the development team.
