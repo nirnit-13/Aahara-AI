@@ -405,8 +405,8 @@ Please open issues or pull requests with proposed changes and include test cases
 ## License & Author
 
 **Project:** Aahara AI  
-**Author:** NIRNIT ROY
-**Organisation:** Springboard Internship 2025 (Feb Batch 13) 
+**Author:** NIRNIT ROY  
+**Organisation:** Springboard Internship 2025 (Feb Batch 13)  
 
 ---
 
